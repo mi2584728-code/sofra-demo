@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>سفرة — نظام إدارة المطعم</title>
+<meta name="description" content="نظام إدارة مطعم: منيو وطاولات وحجوزات، نقطة بيع وشاشة مطبخ، وصفات وورديات وتقفيلة يوم، وموقع طلب أونلاين.">
+<meta property="og:title" content="سفرة — نظام إدارة المطعم">
+<meta property="og:description" content="نظام إدارة مطعم: منيو وطاولات وحجوزات، نقطة بيع وشاشة مطبخ، وصفات وورديات وتقفيلة يوم، وموقع طلب أونلاين.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sofra-5p2b.onrender.com/">
+<meta property="og:site_name" content="محمد إبراهيم">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:image" content="https://mi2584728-code.github.io/assets/shots/sofra.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="سفرة — نظام إدارة المطعم">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سفرة — نظام إدارة المطعم">
+<meta name="twitter:description" content="نظام إدارة مطعم: منيو وطاولات وحجوزات، نقطة بيع وشاشة مطبخ، وصفات وورديات وتقفيلة يوم، وموقع طلب أونلاين.">
+<meta name="twitter:image" content="https://mi2584728-code.github.io/assets/shots/sofra.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1798627119042">
+</head>
+<body>
+<div id="login" class="login-screen" hidden>
+  <div class="login-card">
+    <div class="login-logo">🍽️</div>
+    <h1>سفرة</h1>
+    <p class="muted">نظام إدارة المطعم — كل حاجة في مكان واحد</p>
+    <form id="login-form" autocomplete="on">
+      <label>اسم المستخدم<input name="username" required autocomplete="username" placeholder="admin"></label>
+      <label>كلمة المرور<input name="password" type="password" required autocomplete="current-password" placeholder="••••••"></label>
+      <button class="btn primary wide" type="submit">دخول</button>
+      <div id="login-error" class="error" role="alert"></div>
+    </form>
+    <div class="quick" id="role-buttons">
+      <p class="muted small" style="margin:6px 0 2px">دخول سريع للتجربة — كل الأدوار دي بيانات ديمو وهمية، مفيش بيانات حقيقية:</p>
+      <button class="chip role" data-u="admin" data-p="admin123" type="button">
+        <b>المالك</b><span>كل الصلاحيات: القائمة، الطلبات، الخزنة، الموظفون، التقارير، الإعدادات</span></button>
+      <button class="chip role" data-u="manager" data-p="1234" type="button">
+        <b>مدير</b><span>كل الصلاحيات زي المالك: تشغيل كامل للنظام والتقارير</span></button>
+      <button class="chip role" data-u="cashier" data-p="1234" type="button">
+        <b>كاشير</b><span>نقطة البيع، الدفع، الطاولات، الطلبات، العملاء، التوصيل، الخزنة والورديات</span></button>
+      <button class="chip role" data-u="waiter" data-p="1234" type="button">
+        <b>ويتر</b><span>الطلبات والطاولات والحجوزات والعملاء والتوصيل — بدون دفع أو خزنة</span></button>
+      <button class="chip role" data-u="kitchen" data-p="1234" type="button">
+        <b>مطبخ</b><span>شاشة المطبخ بس: تحديث حالة الأصناف والتذاكر</span></button>
+      <button class="chip role" data-u="store" data-p="1234" type="button">
+        <b>مخزن</b><span>المخزون والمشتريات والموردون والتقارير — بدون بيع أو خزنة</span></button>
+    </div>
+  </div>
+</div>
+
+<a class="skip" href="#view">تخطَّ للمحتوى</a>
+<div id="nav-backdrop" class="nav-backdrop" hidden></div>
+<div id="app" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-logo">🍽️</span><span>سفرة</span><button id="nav-close" class="icon-btn nav-close" aria-label="قفل القائمة">✕</button></div>
+    <nav id="nav">
+      <a href="#/dashboard" data-view="dashboard"><span>📊</span> اللوحة</a>
+      <a href="#/pos" data-view="pos"><span>🧾</span> نقطة البيع</a>
+      <a href="#/tables" data-view="tables"><span>🪑</span> الطاولات</a>
+      <a href="#/orders" data-view="orders"><span>📋</span> الطلبات</a>
+      <a href="#/kitchen" data-view="kitchen"><span>👨‍🍳</span> المطبخ</a>
+      <a href="#/delivery" data-view="delivery"><span>🛵</span> التوصيل</a>
+      <a href="#/menu" data-view="menu"><span>📖</span> القائمة</a>
+      <a href="#/stock" data-view="stock"><span>📦</span> المخزون</a>
+      <a href="#/purchases" data-view="purchases"><span>🧮</span> المشتريات</a>
+      <a href="#/staff" data-view="staff"><span>👥</span> الموظفون</a>
+      <a href="#/customers" data-view="customers"><span>🙋</span> العملاء</a>
+      <a href="#/cash" data-view="cash"><span>💰</span> الخزنة</a>
+      <a href="#/reports" data-view="reports"><span>📈</span> التقارير</a>
+      <a href="#/settings" data-view="settings"><span>⚙️</span> الإعدادات</a>
+      <a href="#/ideas" data-view="ideas"><span>💡</span> أفكار التطوير</a>
+    </nav>
+    <div class="sidebar-foot">
+      <button id="theme-btn" class="ghost-btn" title="تبديل الوضع الليلي" aria-label="تبديل الوضع الليلي">🌙</button>
+      <button id="logout-btn" class="ghost-btn" title="خروج" aria-label="تسجيل الخروج">⏏️</button>
+      <button id="help-btn" class="ghost-btn" title="اختصارات لوحة المفاتيح" aria-label="اختصارات لوحة المفاتيح">⌨️</button>
+    </div>
+  </aside>
+  <header class="topbar">
+    <button id="menu-btn" class="icon-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <div class="topbar-title" id="page-title">اللوحة</div>
+    <div class="topbar-right">
+      <span id="shift-pill" class="pill"></span>
+      <span id="user-pill" class="pill user"></span>
+    </div>
+  </header>
+  <div id="demo-strip" class="demo-strip" role="status">
+    <b>نسخة تجريبية:</b> أي تحديث للنظام بيرجّع البيانات لبيانات العرض. نزّل نسخة احتياطية من الإعدادات قبل أي تحديث.
+  </div>
+  <main id="view" class="view" tabindex="-1"></main>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-box"><div class="modal-head"><b id="modal-title"></b>
+  <button id="modal-x" class="icon-btn">✕</button></div><div id="modal-body"></div></div></div>
+<script src="demo-data.js"></script>
+<script src="demo-api.js"></script>
+<script src="app.js?v=1798627119042"></script>
+<script src="round2.js?v=1798627119042"></script>
+<script src="tools3.js?v=1798627119042"></script>
+<button id="cart-fab" class="cart-fab" type="button" hidden>🛒 الطلب <span id="cart-fab-total"></span></button>
+</body>
+</html>
